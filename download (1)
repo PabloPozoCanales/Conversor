@@ -1,0 +1,46 @@
+# Configuración para servidores Apache (la mayoría de los hostings con cPanel).
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Forzar HTTPS (actívalo cuando tu certificado SSL esté instalado: quita los # de las 3 líneas)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Proteger la configuración y la caché del servidor
+<Files "config.php">
+  Require all denied
+</Files>
+<FilesMatch "\.(md|sample\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Tipos de archivo
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://mindicador.cl https://api.frankfurter.dev; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'"
+  <FilesMatch "sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Compresión
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# Caché del navegador (los archivos llevan ?v=4: súbelo al cambiar CSS o JS)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

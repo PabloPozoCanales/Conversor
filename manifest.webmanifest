@@ -1,0 +1,16 @@
+{
+  "name": "Conversor CL — divisas y seguro de transporte",
+  "short_name": "Conversor CL",
+  "description": "Convierte euro, dólar, yuan, peso chileno, UF y UTM, y calcula valor certificado y valor mercancía para seguros de transporte.",
+  "lang": "es-CL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f5",
+  "theme_color": "#1f4e79",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

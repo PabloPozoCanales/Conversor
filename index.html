@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor de euro, dólar, yuan, peso chileno, UF y UTM | Conversor CL</title>
+  <meta name="description" content="Convierte euros, dólares, yuanes, pesos chilenos, UF y UTM con los valores oficiales del día del Banco Central de Chile. Incluye calculadoras de valor certificado y valor de mercancía para seguros de transporte.">
+  <meta name="theme-color" content="#1f4e79">
+
+  <!-- REEMPLAZAR "https://www.tudominio.cl/" por tu dominio real en todo este bloque -->
+  <link rel="canonical" href="https://www.tudominio.cl/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Conversor CL">
+  <meta property="og:title" content="Conversor de euro, dólar, yuan, peso chileno, UF y UTM">
+  <meta property="og:description" content="Valores oficiales del día del Banco Central de Chile. Gratis y sin registro.">
+  <meta property="og:url" content="https://www.tudominio.cl/">
+  <meta property="og:image" content="https://www.tudominio.cl/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/styles.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Conversor CL",
+    "url": "https://www.tudominio.cl/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Cualquiera",
+    "inLanguage": "es-CL",
+    "description": "Conversor de euro, dólar americano, yuan chino, peso chileno, UF y UTM con valores oficiales del Banco Central de Chile, y calculadoras de valor certificado para seguros de transporte.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#conversor">Ir al conversor</a>
+
+  <header class="top">
+    <div class="top-in">
+      <a class="marca" href="./" aria-label="Conversor CL, inicio">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>Conversor CL</span>
+      </a>
+      <nav class="pestanas" aria-label="Módulos">
+        <a href="#conversor" data-ir="conversor">Conversor</a>
+        <a href="#certificado" data-ir="certificado">Valor certificado</a>
+        <a href="#mercancia" data-ir="mercancia">Valor mercancía</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1 id="titulo">Conversor de euro, dólar, yuan, peso chileno, UF y UTM</h1>
+      <p id="bajada">Valores oficiales del Banco Central de Chile, actualizados cada día hábil.</p>
+    </div>
+  </header>
+
+  <main>
+   <div data-vista="conversor">
+    <section class="wrap" aria-labelledby="t-conv">
+      <h2 id="t-conv" class="sr">Conversor</h2>
+
+      <div class="card entrada">
+        <label for="monto" class="lbl">Monto</label>
+        <input id="monto" type="text" inputmode="decimal" autocomplete="off" value="100" placeholder="Ej: 1.500,50">
+
+        <span class="lbl" id="l-origen">Moneda de origen</span>
+        <div class="seg" role="radiogroup" aria-labelledby="l-origen" id="origen">
+          <button type="button" role="radio" data-cur="EUR" aria-checked="true">EUR</button>
+          <button type="button" role="radio" data-cur="USD" aria-checked="false">USD</button>
+          <button type="button" role="radio" data-cur="CNY" aria-checked="false">CNY</button>
+          <button type="button" role="radio" data-cur="CLP" aria-checked="false">CLP</button>
+          <button type="button" role="radio" data-cur="UF" aria-checked="false">UF</button>
+          <button type="button" role="radio" data-cur="UTM" aria-checked="false">UTM</button>
+        </div>
+
+        <div class="fecha-fila">
+          <span class="lbl" id="l-fecha">Valores de</span>
+          <div class="seg seg2" role="radiogroup" aria-labelledby="l-fecha" id="modo">
+            <button type="button" role="radio" data-modo="hoy" aria-checked="true">Hoy</button>
+            <button type="button" role="radio" data-modo="fecha" aria-checked="false">Otra fecha</button>
+          </div>
+          <input id="fecha" type="date" min="2000-01-01" hidden aria-label="Fecha de los valores">
+        </div>
+      </div>
+
+      <div class="results" id="resultados" aria-live="polite"></div>
+
+      <div class="acciones">
+        <button type="button" class="btn" id="compartir">Copiar enlace de esta conversión</button>
+        <span id="aviso-compartir" class="estado" role="status"></span>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="card rates">
+        <div class="rates-head">
+          <h2 id="t-valores">Valores usados <small>(pesos chilenos por unidad)</small></h2>
+          <button type="button" id="actualizar" class="btn">Actualizar</button>
+        </div>
+        <p id="estado" class="estado">Conectando…</p>
+        <table aria-labelledby="t-valores">
+          <thead><tr><th>Indicador</th><th>Fecha</th><th>Valor</th></tr></thead>
+          <tbody id="tabla-valores"></tbody>
+        </table>
+
+        <details id="manual">
+          <summary>Ingresar valores manualmente</summary>
+          <p class="nota">Úsalo si no hay conexión. Escribe cada valor en pesos chilenos.</p>
+          <div class="grid4">
+            <label>USD <input id="m-USD" type="text" inputmode="decimal"></label>
+            <label>EUR <input id="m-EUR" type="text" inputmode="decimal"></label>
+            <label>CNY <input id="m-CNY" type="text" inputmode="decimal"></label>
+            <label>UF <input id="m-UF" type="text" inputmode="decimal"></label>
+            <label>UTM <input id="m-UTM" type="text" inputmode="decimal"></label>
+          </div>
+          <button type="button" id="aplicar" class="btn">Usar estos valores</button>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap" id="evolucion" aria-labelledby="t-evo">
+      <div class="card">
+        <div class="rates-head">
+          <h2 id="t-evo">Evolución reciente</h2>
+          <div class="seg seg4" role="tablist" id="tabs-serie" aria-label="Indicador del gráfico">
+            <button type="button" role="tab" data-ind="dolar" aria-selected="true">Dólar</button>
+            <button type="button" role="tab" data-ind="euro" aria-selected="false">Euro</button>
+            <button type="button" role="tab" data-ind="cny" aria-selected="false">Yuan</button>
+            <button type="button" role="tab" data-ind="uf" aria-selected="false">UF</button>
+            <button type="button" role="tab" data-ind="utm" aria-selected="false">UTM</button>
+          </div>
+        </div>
+        <p class="resumen" id="resumen-serie"></p>
+        <div class="fig" id="fig"><svg id="grafico" role="img" aria-label="Gráfico de evolución"></svg><div class="tip" id="tip" hidden></div></div>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="preguntas" aria-labelledby="t-faq">
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué es la UF?</summary>
+        <p>La Unidad de Fomento es una unidad de cuenta reajustable según la inflación (IPC). Se usa en créditos hipotecarios, arriendos, seguros y contratos. Su valor en pesos cambia todos los días y lo publica el Banco Central de Chile; el Servicio de Impuestos Internos (SII) también la informa.</p>
+      </details>
+      <details>
+        <summary>¿Qué es la UTM?</summary>
+        <p>La Unidad Tributaria Mensual se usa para calcular impuestos, multas y otros pagos. Tiene un valor por mes, que publica el SII y que este conversor obtiene del Banco Central.</p>
+      </details>
+      <details>
+        <summary>¿De dónde sale el valor del yuan chino?</summary>
+        <p>Del tipo de cambio nominal del yuan que publica el Banco Central de Chile. Si no está disponible, se calcula dividiendo el dólar observado por la cantidad de yuanes por dólar que publica el Banco Central Europeo. La tabla de valores indica qué método se usó.</p>
+      </details>
+      <details>
+        <summary>¿Qué dólar usa el conversor?</summary>
+        <p>El dólar observado, que publica el Banco Central cada día hábil. Es la referencia oficial, pero puede diferir del precio de compra o venta en bancos y casas de cambio.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se calcula la conversión entre euro y dólar?</summary>
+        <p>A través del peso chileno: el monto se pasa a pesos con el valor de la moneda de origen y luego se divide por el valor de la moneda de destino. Por ejemplo, 100 euros a dólares = 100 × valor del euro ÷ valor del dólar.</p>
+      </details>
+      <details>
+        <summary>¿Por qué el dólar de un sábado es igual al del viernes?</summary>
+        <p>El dólar y el euro no se publican los fines de semana ni los feriados. Para esos días se usa el último valor publicado, y la tabla de valores muestra la fecha exacta de cada uno.</p>
+      </details>
+    </section>
+   </div>
+
+   <div data-vista="certificado" hidden>
+    <section class="wrap" aria-labelledby="t-cert">
+      <div class="mod">
+        <form class="card form" id="f-cert" novalidate autocomplete="off">
+          <h2 id="t-cert">Datos del cálculo</h2>
+          <fieldset>
+            <legend>Cliente <small>(opcional)</small></legend>
+            <div class="grid2">
+              <div class="campo"><label for="c-cliente">Cliente</label><input id="c-cliente" name="cliente" maxlength="80"></div>
+              <div class="campo"><label for="c-rut">RUT</label><input id="c-rut" name="rut" maxlength="12" placeholder="12.345.678-9"><span class="ayuda" id="c-rut-ayuda"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Condiciones</legend>
+            <div class="grid3">
+              <div class="campo"><label for="c-tasa">Tasa base (%)</label><input id="c-tasa" name="tasa" inputmode="decimal" placeholder="0,25"></div>
+              <div class="campo"><label for="c-minima">Prima mínima (USD)</label><input id="c-minima" name="minima" inputmode="decimal" placeholder="20"></div>
+              <div class="campo"><label for="c-transbordos">Transbordos</label>
+                <div class="stepper"><button type="button" data-paso="-1" aria-label="Quitar un transbordo">−</button><input id="c-transbordos" name="transbordos" inputmode="numeric" value="0"><button type="button" data-paso="1" aria-label="Agregar un transbordo">+</button></div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Valores en dólares (USD)</legend>
+            <div class="grid2">
+              <div class="campo"><label for="c-mercancia">Valor mercancía</label><input id="c-mercancia" name="mercancia" inputmode="decimal" placeholder="100,35"></div>
+              <div class="campo"><label for="c-despacho">Valor despacho</label><input id="c-despacho" name="despacho" inputmode="decimal" placeholder="50,00"></div>
+            </div>
+          </fieldset>
+          <p class="nota">Escribe los montos con coma para los decimales y sin puntos de miles. Ejemplo: 1500,35</p>
+          <button type="reset" class="btn btn-sec">Limpiar</button>
+        </form>
+        <div class="card salida" id="o-cert" aria-live="polite"></div>
+      </div>
+    </section>
+   </div>
+
+   <div data-vista="mercancia" hidden>
+    <section class="wrap" aria-labelledby="t-merc">
+      <div class="mod">
+        <form class="card form" id="f-merc" novalidate autocomplete="off">
+          <h2 id="t-merc">Datos del cálculo</h2>
+          <fieldset>
+            <legend>Cliente <small>(opcional)</small></legend>
+            <div class="grid2">
+              <div class="campo"><label for="v-cliente">Cliente</label><input id="v-cliente" name="cliente" maxlength="80"></div>
+              <div class="campo"><label for="v-rut">RUT</label><input id="v-rut" name="rut" maxlength="12" placeholder="12.345.678-9"><span class="ayuda" id="v-rut-ayuda"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Certificado</legend>
+            <div class="campo"><label for="v-certificado">Valor certificado deseado (USD)</label><input id="v-certificado" name="certificado" inputmode="decimal" placeholder="160,45"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Condiciones</legend>
+            <div class="grid3">
+              <div class="campo"><label for="v-tasa">Tasa base (%)</label><input id="v-tasa" name="tasa" inputmode="decimal" placeholder="0,25"></div>
+              <div class="campo"><label for="v-minima">Prima mínima (USD)</label><input id="v-minima" name="minima" inputmode="decimal" placeholder="20"></div>
+              <div class="campo"><label for="v-transbordos">Transbordos</label>
+                <div class="stepper"><button type="button" data-paso="-1" aria-label="Quitar un transbordo">−</button><input id="v-transbordos" name="transbordos" inputmode="numeric" value="0"><button type="button" data-paso="1" aria-label="Agregar un transbordo">+</button></div>
+              </div>
+            </div>
+          </fieldset>
+          <p class="nota">Este cálculo no incluye valor de despacho: el valor obtenido corresponde solo a la mercancía.</p>
+          <button type="reset" class="btn btn-sec">Limpiar</button>
+        </form>
+        <div class="card salida" id="o-merc" aria-live="polite"></div>
+      </div>
+    </section>
+   </div>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-in">
+      <p>Fuentes: <a href="https://www.bcentral.cl" rel="noopener">Banco Central de Chile</a> (a través de <a href="https://mindicador.cl" rel="noopener">mindicador.cl</a> y la API BDE) y <a href="https://www.sii.cl" rel="noopener">SII</a>. Valores referenciales; no constituyen asesoría financiera.</p>
+      <p><a href="aviso-legal.html">Aviso legal y privacidad</a> · © <span id="anio">2026</span> Conversor CL</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js?v=4"></script>
+  <script src="assets/transporte.js?v=4"></script>
+</body>
+</html>
